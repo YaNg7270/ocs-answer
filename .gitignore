@@ -1,0 +1,43 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build outputs
+dist/
+build/
+*.tsbuildinfo
+
+# Local runtime data, secrets & backups (NEVER commit)
+/data/
+/packages/server/data/
+*.db
+*.db-wal
+*.db-shm
+*.bak
+.secret
+.env
+.env.*
+!.env.example
+
+# Third-party userscript backups & derived local builds (NEVER commit)
+scriptcat-backup-*/
+scriptcat-backup-*.zip
+userscript/
+
+# Local private-DB / third-party userscript replay harnesses
+tests/e2e/replay-real-bank-math.mjs
+tests/e2e/retest-archived-math.mjs
+tests/e2e/verify-hybrid-userscript.mjs
+tests/e2e/verify-tiku-adapter-plugin.mjs
+
+# Logs & caches
+logs/
+*.log
+.vite/
+coverage/
+
+# OS & editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

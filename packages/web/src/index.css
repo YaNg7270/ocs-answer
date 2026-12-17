@@ -1,0 +1,217 @@
+@import "tailwindcss";
+
+@theme {
+  /* 2025-2026 Precision Workbench Surface & Alpha-Border Tokens (Geist / Linear / Stripe inspired) */
+  --color-shell: #F2F4F7;
+  --color-canvas: #F7F8FA;
+  --color-surface: #FFFFFF;
+  --color-well: #ECEFF4;
+  --color-well-hover: #E2E6EE;
+
+  --color-ink: #111827;
+  --color-ink-secondary: #4B5565;
+  --color-ink-muted: #737F92;
+
+  /* Semi-transparent alpha borders for crisp ambient light bleeding */
+  --color-hairline: rgba(15, 23, 42, 0.10);
+  --color-hairline-subtle: rgba(15, 23, 42, 0.06);
+  --color-hairline-strong: rgba(15, 23, 42, 0.18);
+
+  /* Signature Cobalt Signal Accent */
+  --color-cobalt: #1D4ED8;
+  --color-cobalt-hover: #1E40AF;
+  --color-cobalt-soft: #EFF4FF;
+  --color-cobalt-border: #BFDBFE;
+
+  /* Deep Drafting Slate for Code & Raw Payloads */
+  --color-slate-code: #131B2B;
+  --color-slate-code-border: rgba(255, 255, 255, 0.09);
+
+  /* Semantic Status Signals */
+  --color-emerald: #0E8A5F;
+  --color-emerald-soft: #ECFDF5;
+  --color-emerald-border: #A7F3D0;
+
+  --color-amber: #B45309;
+  --color-amber-soft: #FFFBEB;
+  --color-amber-border: #FDE68A;
+
+  --color-crimson: #C81E1E;
+  --color-crimson-soft: #FEF2F2;
+  --color-crimson-border: #FECACA;
+
+  /* Typography */
+  --font-sans: "IBM Plex Sans", "Noto Sans SC", "Microsoft YaHei UI", "PingFang SC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Mono", "Consolas", ui-monospace, SFMono-Regular, monospace;
+
+  /* Tactile Micro-Elevation & Floating Overlays */
+  --shadow-sheet: 0 1px 2px rgba(15, 23, 42, 0.04), 0 0 0 1px rgba(15, 23, 42, 0.07);
+  --shadow-micro: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-btn-primary: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 1px 2px rgba(29, 78, 216, 0.28);
+  --shadow-btn-secondary: 0 1px 2px rgba(15, 23, 42, 0.045);
+  --shadow-overlay: 0 18px 44px -12px rgba(15, 23, 42, 0.20), 0 4px 12px -2px rgba(15, 23, 42, 0.07);
+  --shadow-toast: 0 12px 28px -6px rgba(15, 23, 42, 0.18), 0 2px 6px -1px rgba(15, 23, 42, 0.06);
+}
+
+@layer base {
+  html,
+  body {
+    height: 100%;
+    background-color: var(--color-shell);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  #root {
+    min-height: 100%;
+  }
+
+  /* Vercel Geist / Stripe Double-Ring Focus Standard */
+  :focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px var(--color-cobalt);
+  }
+
+  button,
+  [role="button"],
+  select,
+  summary {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  input:disabled,
+  select:disabled,
+  textarea:disabled {
+    cursor: not-allowed;
+  }
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tactile panel surface inside the elevated workspace sheet */
+.wb-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-hairline);
+  border-radius: 10px;
+  box-shadow: var(--shadow-micro);
+}
+
+/* Custom thin scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(15, 23, 42, 0.16);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(15, 23, 42, 0.28);
+}
+
+.code-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.code-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.30);
+}
+
+/* Purposeful live-state & overlay transitions */
+@keyframes rowFlash {
+  0% {
+    background-color: rgba(29, 78, 216, 0.10);
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+
+.animate-row-flash {
+  animation: rowFlash 900ms ease-out forwards;
+}
+
+@keyframes overlayIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes drawerIn {
+  from {
+    transform: translateX(16px);
+    opacity: 0.4;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.animate-overlay-in {
+  animation: overlayIn 150ms ease-out forwards;
+}
+
+.animate-modal-in {
+  animation: modalIn 170ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-drawer-in {
+  animation: drawerIn 170ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes livePulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.animate-live-dot {
+  animation: livePulse 2.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-row-flash,
+  .animate-overlay-in,
+  .animate-modal-in,
+  .animate-drawer-in,
+  .animate-live-dot {
+    animation: none !important;
+  }
+
+  * {
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

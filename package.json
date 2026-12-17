@@ -1,0 +1,25 @@
+{
+  "name": "ocs-answer",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local OCS Auto-Answering Service with multi-provider LLM & HTTP question bank routing",
+  "engines": {
+    "node": ">=24.0.0",
+    "pnpm": ">=10.0.0"
+  },
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "dev:server": "pnpm --filter @ocs-answer/server dev",
+    "dev:web": "pnpm --filter @ocs-answer/web dev",
+    "build": "pnpm -r --if-present build",
+    "build:backend": "pnpm --filter @ocs-answer/shared build && pnpm --filter @ocs-answer/server build",
+    "build:userscript": "node scripts/generate-hybrid-userscript.mjs",
+    "typecheck": "pnpm -r --if-present typecheck",
+    "test": "pnpm -r --if-present test",
+    "start": "node packages/server/dist/index.js"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^5.8.3"
+  }
+}
